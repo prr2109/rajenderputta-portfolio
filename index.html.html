@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajender Putta — Senior Power BI Developer & BI Lead</title>
+<meta name="description" content="Rajender Putta — Senior Power BI Developer & BI Lead. 11+ years turning enterprise data into executive-ready dashboards across Power BI, Microsoft Fabric, and Copilot Studio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0E13'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' fill='%232DD9C3' text-anchor='middle'%3ERP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0E13;
+    --bg-alt:#0D131A;
+    --panel:#121A24;
+    --panel-2:#0F161F;
+    --border:#1E2A36;
+    --border-soft:rgba(255,255,255,0.07);
+    --teal:#2DD9C3;
+    --teal-dim:#1B8F82;
+    --teal-glow:rgba(45,217,195,0.18);
+    --amber:#F5A544;
+    --amber-dim:#B87A2E;
+    --text:#EAF0F4;
+    --text-muted:#8CA0AC;
+    --text-dim:#55636E;
+    --font-display:'Space Grotesk',sans-serif;
+    --font-body:'IBM Plex Sans',sans-serif;
+    --font-mono:'IBM Plex Mono',monospace;
+    --container:1120px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,canvas{display:block;max-width:100%;}
+  a{color:inherit;}
+  ::selection{background:var(--teal-glow);color:var(--text);}
+  :focus-visible{outline:2px solid var(--teal);outline-offset:3px;}
+
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 28px;}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(10,14,19,0.72);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .nav-inner{
+    max-width:var(--container);margin:0 auto;padding:16px 28px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo{
+    font-family:var(--font-mono);font-weight:500;font-size:14px;
+    color:var(--teal);letter-spacing:0.02em;text-decoration:none;
+    display:flex;align-items:center;gap:8px;white-space:nowrap;
+  }
+  .logo::before{
+    content:'';width:7px;height:7px;border-radius:50%;
+    background:var(--teal);box-shadow:0 0 8px var(--teal);
+  }
+  .nav-links{display:flex;gap:32px;list-style:none;margin:0;padding:0;}
+  .nav-links a{
+    font-family:var(--font-mono);font-size:12.5px;letter-spacing:0.08em;
+    text-transform:uppercase;color:var(--text-muted);text-decoration:none;
+    transition:color .25s ease;
+  }
+  .nav-links a:hover{color:var(--teal);}
+  .nav-cta{display:flex;gap:10px;align-items:center;}
+  .btn{
+    font-family:var(--font-mono);font-size:12.5px;letter-spacing:0.04em;
+    padding:9px 16px;border-radius:5px;text-decoration:none;
+    border:1px solid var(--border);color:var(--text);
+    transition:border-color .25s ease, background .25s ease, transform .2s ease;
+    display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  }
+  .btn:hover{border-color:var(--teal);background:var(--teal-glow);transform:translateY(-1px);}
+  .btn-solid{background:var(--teal);color:#04211D;border-color:var(--teal);font-weight:500;}
+  .btn-solid:hover{background:#3ee8d1;border-color:#3ee8d1;}
+  @media (max-width:760px){ .nav-links{display:none;} }
+  @media (max-width:480px){ .nav-cta .btn:not(.btn-solid){display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100svh;display:flex;align-items:center;
+    overflow:hidden;padding-top:64px;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(45,217,195,0.09), transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-alt) 100%);
+  }
+  #hero-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.6s ease;}
+  #hero-canvas.ready{opacity:1;}
+  .hero-vignette{
+    position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse 70% 55% at 50% 40%, transparent 40%, var(--bg) 96%);
+  }
+  .hero-content{position:relative;z-index:2;width:100%;padding:120px 0 100px;}
+  .eyebrow{
+    font-family:var(--font-mono);font-size:12.5px;letter-spacing:0.16em;
+    text-transform:uppercase;color:var(--teal);margin:0 0 18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:'';width:22px;height:1px;background:var(--teal);}
+  h1.name{
+    font-family:var(--font-display);font-weight:700;
+    font-size:clamp(2.6rem,7vw,5.2rem);line-height:0.98;letter-spacing:-0.01em;
+    margin:0 0 20px;color:var(--text);max-width:14ch;
+  }
+  .hero-sub{
+    font-size:clamp(1.05rem,2vw,1.3rem);color:var(--text-muted);
+    max-width:640px;margin:0 0 34px;font-weight:400;
+  }
+  .hero-sub strong{color:var(--text);font-weight:600;}
+  .hero-meta{
+    font-family:var(--font-mono);font-size:13px;color:var(--text-dim);
+    margin:0 0 40px;letter-spacing:0.03em;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;}
+  .scroll-cue{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;
+    color:var(--text-dim);text-transform:uppercase;
+  }
+  .scroll-cue .line{width:1px;height:34px;background:linear-gradient(var(--teal),transparent);animation:pulseLine 2.2s ease-in-out infinite;}
+  @keyframes pulseLine{0%,100%{opacity:0.3;}50%{opacity:1;}}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:110px 0;scroll-margin-top:70px;position:relative;}
+  section.alt{background:var(--bg-alt);}
+  .panel-head{display:flex;align-items:baseline;gap:14px;margin-bottom:44px;flex-wrap:wrap;}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal);flex:none;animation:blink 3s ease-in-out infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.35;}}
+  .panel-label{
+    font-family:var(--font-display);font-weight:600;font-size:1.7rem;
+    letter-spacing:-0.01em;color:var(--text);margin:0;
+  }
+  .panel-meta{
+    font-family:var(--font-mono);font-size:12px;color:var(--text-dim);
+    letter-spacing:0.04em;flex:1;text-align:right;min-width:140px;
+  }
+  .panel-rule{height:1px;background:linear-gradient(90deg,var(--border),transparent);flex:1;min-width:40px;}
+
+  /* reveal-on-scroll */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);}
+  .reveal.is-visible{opacity:1;transform:none;}
+
+  /* ---------- SUMMARY ---------- */
+  .summary-text{font-size:1.15rem;color:var(--text-muted);max-width:74ch;margin:0 0 52px;}
+  .summary-text strong{color:var(--text);font-weight:600;}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+  .stat{background:var(--panel);padding:28px 22px;text-align:left;}
+  .stat-num{font-family:var(--font-mono);font-size:clamp(1.6rem,3vw,2.1rem);font-weight:500;color:var(--teal);display:block;margin-bottom:6px;}
+  .stat:nth-child(2n) .stat-num{color:var(--amber);}
+  .stat-label{font-size:12.5px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.06em;}
+  @media (max-width:760px){ .stat-grid{grid-template-columns:repeat(2,1fr);} }
+
+  /* ---------- COMPETENCIES ---------- */
+  .chip-cloud{display:flex;flex-wrap:wrap;gap:10px;}
+  .chip{
+    font-family:var(--font-mono);font-size:12.5px;color:var(--text-muted);
+    border:1px solid var(--border);padding:9px 14px;border-radius:20px;
+    background:var(--panel);transition:border-color .25s ease,color .25s ease,transform .2s ease;
+  }
+  .chip:hover{border-color:var(--teal-dim);color:var(--text);transform:translateY(-2px);}
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{position:relative;padding-left:32px;border-left:1px solid var(--border);}
+  .role{position:relative;padding-bottom:64px;}
+  .role:last-child{padding-bottom:0;}
+  .role::before{
+    content:'';position:absolute;left:-37px;top:6px;width:11px;height:11px;
+    border-radius:50%;background:var(--bg);border:2px solid var(--teal);
+  }
+  .role-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-bottom:4px;}
+  .role-title{font-family:var(--font-display);font-weight:600;font-size:1.28rem;color:var(--text);margin:0;}
+  .role-dates{font-family:var(--font-mono);font-size:12.5px;color:var(--amber);white-space:nowrap;}
+  .role-company{font-size:14.5px;color:var(--text-muted);margin:0 0 4px;}
+  .role-company b{color:var(--text);font-weight:600;}
+  .role-loc{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);margin:0 0 18px;letter-spacing:0.02em;}
+  .role ul{margin:0;padding:0;list-style:none;}
+  .role li{
+    position:relative;padding-left:20px;margin-bottom:11px;
+    color:var(--text-muted);font-size:14.5px;line-height:1.65;
+  }
+  .role li::before{content:'';position:absolute;left:0;top:9px;width:6px;height:2px;background:var(--teal-dim);}
+  .role li b{color:var(--text);font-weight:600;}
+  .role details{margin-top:4px;}
+  .role summary{
+    cursor:pointer;font-family:var(--font-mono);font-size:12px;color:var(--teal);
+    letter-spacing:0.03em;list-style:none;margin-top:6px;user-select:none;
+  }
+  .role summary::-webkit-details-marker{display:none;}
+  .role summary:hover{color:#3ee8d1;}
+  .role summary::before{content:'+ ';}
+  .role details[open] summary::before{content:'− ';}
+  .role details ul{margin-top:14px;}
+  .env-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;}
+  .env-tag{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);border:1px solid var(--border-soft);padding:4px 9px;border-radius:4px;}
+
+  /* ---------- SKILLS MATRIX ---------- */
+  .matrix{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+  .matrix-cell{background:var(--panel);padding:26px 28px;border-top:2px solid var(--teal-dim);}
+  .matrix-cell:nth-child(2n){border-top-color:var(--amber-dim);}
+  .matrix-title{font-family:var(--font-display);font-weight:600;font-size:1rem;color:var(--text);margin:0 0 10px;}
+  .matrix-list{font-size:13.5px;color:var(--text-muted);margin:0;line-height:1.7;}
+  @media (max-width:760px){ .matrix{grid-template-columns:1fr;} }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+  .testi-card{background:var(--panel);padding:30px 28px;border-top:2px solid var(--teal-dim);display:flex;flex-direction:column;gap:16px;}
+  .testi-card:nth-child(2n){border-top-color:var(--amber-dim);}
+  .testi-quote-mark{font-family:var(--font-display);font-size:2.4rem;line-height:0.6;color:var(--teal);opacity:0.55;}
+  .testi-card:nth-child(2n) .testi-quote-mark{color:var(--amber);}
+  .testi-text{font-size:14.5px;color:var(--text-muted);line-height:1.7;margin:0;flex:1;}
+  .testi-attribution{display:flex;align-items:center;gap:12px;margin-top:2px;}
+  .testi-avatar{
+    width:38px;height:38px;border-radius:50%;background:var(--bg-alt);flex:none;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-mono);font-size:12.5px;color:var(--teal);
+    border:1px solid var(--border-soft);
+  }
+  .testi-card:nth-child(2n) .testi-avatar{color:var(--amber);}
+  .testi-name{font-size:14px;font-weight:600;color:var(--text);margin:0;}
+  .testi-role{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);margin:2px 0 0;}
+  @media (max-width:760px){ .testi-grid{grid-template-columns:1fr;} }
+
+  /* ---------- EDU + CERTS ---------- */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:64px;}
+  @media (max-width:820px){ .two-col{grid-template-columns:1fr;gap:48px;} }
+  .edu-item{margin-bottom:24px;}
+  .edu-item:last-child{margin-bottom:0;}
+  .edu-degree{font-family:var(--font-display);font-weight:600;font-size:1.02rem;margin:0 0 3px;}
+  .edu-school{font-size:13.5px;color:var(--text-muted);margin:0;}
+  .edu-year{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);}
+  .cert{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:16px 0;border-bottom:1px solid var(--border-soft);
+  }
+  .cert:last-child{border-bottom:none;}
+  .cert-name{font-size:14px;color:var(--text);}
+  .cert-code{font-family:var(--font-mono);color:var(--teal);font-size:12.5px;}
+  .status-pill{
+    font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;
+    padding:4px 10px;border-radius:20px;white-space:nowrap;flex:none;
+  }
+  .status-progress{background:rgba(245,165,68,0.14);color:var(--amber);}
+  .status-planned{background:rgba(255,255,255,0.06);color:var(--text-dim);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--panel-2);border-top:1px solid var(--border-soft);padding:90px 0 32px;}
+  .footer-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;margin-bottom:70px;}
+  @media (max-width:760px){ .footer-grid{grid-template-columns:1fr;gap:44px;} }
+  .footer-head{font-family:var(--font-display);font-weight:600;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1;margin:0 0 18px;}
+  .footer-head span{color:var(--teal);}
+  .footer-lede{color:var(--text-muted);max-width:44ch;margin:0;}
+  .contact-list{list-style:none;margin:0;padding:0;}
+  .contact-list li{border-bottom:1px solid var(--border-soft);padding:16px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;}
+  .contact-list li:first-child{padding-top:0;}
+  .contact-label{font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.06em;}
+  .contact-value{font-size:14.5px;text-decoration:none;color:var(--text);transition:color .2s ease;}
+  .contact-value:hover{color:var(--teal);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+    padding-top:26px;border-top:1px solid var(--border-soft);
+    font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    .dot,.scroll-cue .line{animation:none;}
+    .btn,.chip{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo">Rajender Putta</a>
+    <ul class="nav-links">
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn" href="https://linkedin.com/in/rajender-putta-683352190" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-solid" href="Rajender_Putta_Resume.pdf" download>Résumé ↓</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-vignette"></div>
+  <div class="wrap hero-content">
+    <p class="eyebrow">Senior Power BI Developer &amp; BI Lead</p>
+    <h1 class="name">Rajender<br>Putta</h1>
+    <p class="hero-sub">I turn fragmented enterprise data into <strong>dashboards executives actually use</strong> — 11+ years across Power BI, Microsoft Fabric, and Copilot-driven analytics.</p>
+    <p class="hero-meta">HOUSTON, TX · REMOTE-FRIENDLY · PL-300 IN PROGRESS</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="mailto:rajenderpowerbi@gmail.com">Email Me</a>
+      <a class="btn" href="https://linkedin.com/in/rajender-putta-683352190" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      <a class="btn" href="Rajender_Putta_Resume.pdf" download>Download Résumé</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+</header>
+
+<section id="summary">
+  <div class="wrap">
+    <div class="panel-head reveal">
+      <span class="dot"></span>
+      <h2 class="panel-label">Summary</h2>
+      <span class="panel-rule"></span>
+      <span class="panel-meta">// 11+ YRS ANALYTICS</span>
+    </div>
+    <p class="summary-text reveal">
+      Results-driven <strong>Senior Power BI Developer and BI Lead</strong> with 11+ years of enterprise analytics experience
+      designing, developing, and optimizing end-to-end business intelligence solutions. Proven track record delivering
+      complex, scalable dashboards and paginated reports for <strong>Fortune 500 clients</strong> across energy, healthcare,
+      and professional services. Deep expertise in <strong>Power BI, DAX, SQL, Azure Data Services, ServiceNow, and
+      Microsoft Fabric</strong> — translating complex business requirements into intuitive data visualizations that
+      drive strategic decision-making, and serving as a trusted advisor to C-suite and senior stakeholders on data
+      modeling, report governance, and BI modernization.
+    </p>
+    <div class="stat-grid reveal">
+      <div class="stat"><span class="stat-num">11+</span><span class="stat-label">Years in Analytics</span></div>
+      <div class="stat"><span class="stat-num">20+</span><span class="stat-label">Dashboards Delivered</span></div>
+      <div class="stat"><span class="stat-num">3</span><span class="stat-label">Fortune 500 Sectors</span></div>
+      <div class="stat"><span class="stat-num">PL-300</span><span class="stat-label">In Progress → DP-600 Next</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="panel-head reveal">
+      <span class="dot"></span>
+      <h2 class="panel-label">Core Competencies</h2>
+      <span class="panel-rule"></span>
+      <span class="panel-meta">// 11 AREAS</span>
+    </div>
+    <div class="chip-cloud reveal">
+      <span class="chip">Power BI Development (Desktop / Service / Mobile / Report Builder)</span>
+      <span class="chip">DAX &amp; MDX Optimization</span>
+      <span class="chip">Data Modeling (Star / Snowflake)</span>
+      <span class="chip">Azure Cloud (Data Lake, DevOps, Analysis Services, Blob Storage)</span>
+      <span class="chip">ServiceNow CMDB Integration</span>
+      <span class="chip">Row-Level Security (RLS)</span>
+      <span class="chip">ETL / ELT Pipeline Design</span>
+      <span class="chip">SQL Query Optimization</span>
+      <span class="chip">KPI Dashboard Design</span>
+      <span class="chip">Agile / Scrum Delivery</span>
+      <span class="chip">Stakeholder Management</span>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="panel-head reveal">
+      <span class="dot"></span>
+      <h2 class="panel-label">Experience</h2>
+      <span class="panel-rule"></span>
+      <span class="panel-meta">// 4 ENGAGEMENTS SINCE 2013</span>
+    </div>
+
+    <div class="timeline">
+
+      <div class="role reveal">
+        <div class="role-head">
+          <h3 class="role-title">Infrastructure Project Lead — Power BI &amp; Analytics</h3>
+          <span class="role-dates">Feb 2024 — Present</span>
+        </div>
+        <p class="role-company"><b>Infosys Limited</b> · Client: PwC</p>
+        <p class="role-loc">📍 Remote</p>
+        <ul>
+          <li>Design and deliver enterprise-grade <b>Power BI</b> dashboards from scratch, transforming raw data from <b>ServiceNow</b>, <b>Azure DevOps</b>, Splunk, and proprietary APIs into executive-ready KPI visualizations.</li>
+          <li>Developed and maintained executive-facing <b>Power BI</b> dashboards tracking key adoption metrics for <b>ChatPwC</b>, <b>Microsoft Copilot</b>, and <b>Astro</b>, giving leadership real-time visibility into AI tool usage.</li>
+          <li>Designed and configured custom Copilot agents using <b>Microsoft Copilot Studio</b> to automate repetitive analytics workflows — eliminating <b>~30–45 minutes</b> of daily manual status checking.</li>
+          <li>Lead a team of BI developers, establishing best practices for <b>data modeling</b>, report design, PBI tenant governance, and <b>DAX Studio</b> performance tuning.</li>
+          <details>
+            <summary>Show 6 more responsibilities</summary>
+            <ul>
+              <li>Drove <b>Power BI</b> and <b>Copilot</b>-integrated reporting initiatives, streamlining how leadership consumed AI adoption metrics and reducing manual reporting effort.</li>
+              <li>Designed and deployed Power BI operations dashboards providing real-time visibility into process efficiency, throughput, and SLA compliance for cross-functional operations teams.</li>
+              <li>Engineered <b>paginated reports</b> using <b>Power BI Report Builder</b> for print-ready operational reporting, managing full lifecycle including publishing, subscriptions, and workspace permissions.</li>
+              <li>Automated data workflows using <b>Power Automate</b> flows and <b>Python</b> scripts integrated with AI tools including Copilot and ChatPwC.</li>
+              <li>Implemented Dynamic <b>Row-Level Security (RLS)</b> and gateway configurations to enforce data access controls across enterprise user groups and mobile deployments.</li>
+              <li>Leveraged <b>Azure Data Lake</b>, Azure Blob Storage, and <b>Azure Analysis Services</b> for scalable data ingestion, transformation, and semantic layer design.</li>
+            </ul>
+          </details>
+        </ul>
+        <div class="env-tags">
+          <span class="env-tag">Power BI Desktop/Service</span><span class="env-tag">Copilot Studio</span>
+          <span class="env-tag">Python</span><span class="env-tag">ServiceNow</span>
+          <span class="env-tag">Azure Cloud</span><span class="env-tag">DAX Studio</span>
+          <span class="env-tag">Power Automate</span><span class="env-tag">SharePoint</span>
+        </div>
+      </div>
+
+      <div class="role reveal">
+        <div class="role-head">
+          <h3 class="role-title">Power BI Lead</h3>
+          <span class="role-dates">Apr 2022 — Feb 2024</span>
+        </div>
+        <p class="role-company"><b>Global Data Mart, Inc</b> · Client: PwC</p>
+        <p class="role-loc">📍 Remote</p>
+        <ul>
+          <li>Spearheaded <b>Power BI</b> report development and dashboard governance for PwC's analytics practice, delivering <b>20+ production dashboards</b> aligned to strategic business KPIs.</li>
+          <li>Designed and maintained <b>data models</b> ingesting multi-source data from <b>ServiceNow</b>, Azure DevOps, and SAS, enabling unified cross-functional reporting.</li>
+          <li>Implemented Microsoft Intune-integrated <b>Power BI Mobile</b> security policies and workspace access controls across enterprise user pools.</li>
+          <li>Configured <b>Dynamic RLS</b> to enforce row-level data restrictions for diverse business units and external partners.</li>
+        </ul>
+        <div class="env-tags">
+          <span class="env-tag">Power BI</span><span class="env-tag">SAS</span>
+          <span class="env-tag">Azure DevOps</span><span class="env-tag">Alteryx</span>
+          <span class="env-tag">DAX Studio</span>
+        </div>
+      </div>
+
+      <div class="role reveal">
+        <div class="role-head">
+          <h3 class="role-title">Power BI Developer</h3>
+          <span class="role-dates">Apr 2016 — Apr 2022</span>
+        </div>
+        <p class="role-company"><b>Global Data Mart, Inc</b> · Client: Siemens Energy</p>
+        <p class="role-loc">📍 Houston, TX</p>
+        <ul>
+          <li>Delivered end-to-end BI modernization by migrating legacy QlikView and Tableau reports to <b>Power BI</b>, preserving organizational branding and report structure.</li>
+          <li>Integrated <b>ServiceNow CMDB</b> into Power BI visuals and KPIs, providing management with real-time CI instance counts and infrastructure metrics.</li>
+          <li>Designed <b>star and snowflake schema</b> data cubes with dimensions, measures, and <b>MDX</b> queries for <b>SSAS</b>-based analytical reporting.</li>
+          <li>Built dashboards in a <b>SAP HANA</b> environment for Supply Chain Management, leveraging the <b>MindSphere</b> platform for industrial IoT analytics.</li>
+        </ul>
+        <div class="env-tags">
+          <span class="env-tag">Power BI</span><span class="env-tag">SAP HANA</span>
+          <span class="env-tag">ServiceNow CMDB</span><span class="env-tag">SSIS</span>
+          <span class="env-tag">D3.js</span><span class="env-tag">R</span>
+        </div>
+      </div>
+
+      <div class="role reveal">
+        <div class="role-head">
+          <h3 class="role-title">BI Developer</h3>
+          <span class="role-dates">Jul 2013 — Jul 2014</span>
+        </div>
+        <p class="role-company"><b>Darita Informatics Pvt. Ltd</b> · Internal Projects</p>
+        <p class="role-loc">📍 Hyderabad, India</p>
+        <ul>
+          <li>Designed and developed <b>SSIS</b> packages for complex ETL workflows, extracting data from Access, Excel, and flat files into SQL Server.</li>
+          <li>Migrated legacy <b>DTS</b> packages to SSIS, validating and testing across development environments.</li>
+          <li>Authored <b>T-SQL DDL/DML</b> scripts and dynamic stored procedures for data processing and application support.</li>
+        </ul>
+        <div class="env-tags">
+          <span class="env-tag">SQL Server</span><span class="env-tag">SSIS</span><span class="env-tag">SSRS</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="wrap">
+    <div class="panel-head reveal">
+      <span class="dot"></span>
+      <h2 class="panel-label">Testimonials</h2>
+      <span class="panel-rule"></span>
+      <span class="panel-meta">// 4 LINKEDIN RECOMMENDATIONS</span>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <span class="testi-quote-mark">&ldquo;</span>
+        <p class="testi-text">Raj proved himself to be a diligent and adaptable team player as part of the Remote Diagnostic team. He was responsible for the programming of the dashboards based on engineering&rsquo;s input and proved an invaluable part of the team&rsquo;s success. Raj definitively displayed a positive attitude even when the scope was ambiguous and evolving.</p>
+        <div class="testi-attribution">
+          <span class="testi-avatar">CM</span>
+          <div>
+            <p class="testi-name">Curtis Manar</p>
+            <p class="testi-role">Director Service Operations, Alfa Laval</p>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <span class="testi-quote-mark">&ldquo;</span>
+        <p class="testi-text">I supervised Raj on a day-to-day basis for a couple years while he managed the QlikView platform for our remote diagnostic service. Raj was a crucial team member that diligently incorporated feature requests no matter how extensive they seemed and supported the analysts who used the dashboards. He&rsquo;s not afraid to get out of his comfort zone and learn new tools which was necessary for this work. Over time, his duties required him to also manage the servers, pick up R and Python programming languages, and learn about network connectivity into a control system environment. Raj is a dedicated worker with a growth mindset and an enjoyable colleague to work with.</p>
+        <div class="testi-attribution">
+          <span class="testi-avatar">MD</span>
+          <div>
+            <p class="testi-name">Michael Dollinger</p>
+            <p class="testi-role">Senior Manager &ndash; Intelligent Operations, Capgemini</p>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <span class="testi-quote-mark">&ldquo;</span>
+        <p class="testi-text">Raj is a great team player and highly skilled with a number of data analytics programming languages and platforms. Raj is always eager and willing to support any project or team member who needs assistance.</p>
+        <div class="testi-attribution">
+          <span class="testi-avatar">KS</span>
+          <div>
+            <p class="testi-name">Kristan Sears</p>
+            <p class="testi-role">Field Engineering Manager, TTI Field Engineering, Inc</p>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <span class="testi-quote-mark">&ldquo;</span>
+        <p class="testi-text">Raj and I studied at Fairfield University in Electrical and Computers major. We did many presentations and projects together &mdash; Raj is extremely enthusiastic about learning new things and has great technical and leadership abilities. Raj can serve his best in any job appointed to him.</p>
+        <div class="testi-attribution">
+          <span class="testi-avatar">RS</span>
+          <div>
+            <p class="testi-name">Raghu Srikakula</p>
+            <p class="testi-role">Senior Cloud Engineer, MassMutual</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="skills">
+  <div class="wrap">
+    <div class="panel-head reveal">
+      <span class="dot"></span>
+      <h2 class="panel-label">Technical Skills</h2>
+      <span class="panel-rule"></span>
+      <span class="panel-meta">// 6 SKILL DOMAINS</span>
+    </div>
+    <div class="matrix reveal">
+      <div class="matrix-cell">
+        <h3 class="matrix-title">BI &amp; Visualization</h3>
+        <p class="matrix-list">Power BI Desktop, Power BI Service, Power BI Report Builder, SSRS, QlikView 12, Google Data Studio, DAX Studio</p>
+      </div>
+      <div class="matrix-cell">
+        <h3 class="matrix-title">Cloud &amp; Data Platforms</h3>
+        <p class="matrix-list">Microsoft Azure (Data Lake, Analysis Services, Blob Storage, DevOps), AWS Cloud, Databricks, Microsoft Fabric</p>
+      </div>
+      <div class="matrix-cell">
+        <h3 class="matrix-title">Database &amp; ETL</h3>
+        <p class="matrix-list">SQL Server, Oracle, Teradata, MS Access, Azure Data Factory, SSIS, SSAS, Denodo, Alteryx</p>
+      </div>
+      <div class="matrix-cell">
+        <h3 class="matrix-title">Languages &amp; Scripting</h3>
+        <p class="matrix-list">DAX, T-SQL, MDX, Python, R, HTML, CSS, React.js, JavaScript (D3.js, Plotly)</p>
+      </div>
+      <div class="matrix-cell">
+        <h3 class="matrix-title">Integration &amp; Automation</h3>
+        <p class="matrix-list">ServiceNow CMDB, Power Automate, Power Apps, APIs, Azure DevOps, SharePoint, Node-RED</p>
+      </div>
+      <div class="matrix-cell">
+        <h3 class="matrix-title">Methodologies</h3>
+        <p class="matrix-list">Agile/Scrum, Waterfall, SDLC, Data Modeling (Star/Snowflake), Row-Level Security, ETL/ELT</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two-col">
+    <div class="reveal">
+      <div class="panel-head" style="margin-bottom:32px;">
+        <span class="dot"></span>
+        <h2 class="panel-label" style="font-size:1.3rem;">Education</h2>
+      </div>
+      <div class="edu-item">
+        <p class="edu-degree">M.S. — Electrical &amp; Computer Engineering</p>
+        <p class="edu-school">Fairfield University, Fairfield, CT · <span class="edu-year">2015</span></p>
+      </div>
+      <div class="edu-item">
+        <p class="edu-degree">B.Tech — Electronics &amp; Communication Engineering</p>
+        <p class="edu-school">JNTU, Hyderabad, India · <span class="edu-year">2013</span></p>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="panel-head" style="margin-bottom:32px;">
+        <span class="dot"></span>
+        <h2 class="panel-label" style="font-size:1.3rem;">Certifications</h2>
+      </div>
+      <div class="cert">
+        <span class="cert-name">Microsoft Power BI Data Analyst <span class="cert-code">PL-300</span></span>
+        <span class="status-pill status-progress">In Progress</span>
+      </div>
+      <div class="cert">
+        <span class="cert-name">Azure Data Engineer Associate <span class="cert-code">DP-203</span></span>
+        <span class="status-pill status-planned">Planned</span>
+      </div>
+      <div class="cert">
+        <span class="cert-name">Fabric Analytics Engineer <span class="cert-code">DP-600</span></span>
+        <span class="status-pill status-planned">Roadmap</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="reveal">
+        <h2 class="footer-head">Let's build something <span>data-driven.</span></h2>
+        <p class="footer-lede">Open to Power BI leadership, Microsoft Fabric, and analytics architecture roles. Reach out directly — I usually reply within a day.</p>
+      </div>
+      <ul class="contact-list reveal">
+        <li><span class="contact-label">Email</span><a class="contact-value" href="mailto:rajenderpowerbi@gmail.com">rajenderpowerbi@gmail.com</a></li>
+        <li><span class="contact-label">LinkedIn</span><a class="contact-value" href="https://linkedin.com/in/rajender-putta-683352190" target="_blank" rel="noopener">/in/rajender-putta</a></li>
+        <li><span class="contact-label">Location</span><span class="contact-value">Houston, TX</span></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 RAJENDER PUTTA</span>
+      <span>BUILT WITH POWER BI THINKING, RENDERED IN THREE.JS</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Scroll reveal ---------- */
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  /* ---------- Hero 3D: raw data -> structured dashboard ---------- */
+  var canvas = document.getElementById('hero-canvas');
+  if(!canvas || typeof THREE === 'undefined') return;
+
+  var hero = document.querySelector('.hero');
+  var renderer, scene, camera, points, clock;
+  var mouseX = 0, mouseY = 0;
+
+  function makeDotTexture(){
+    var size = 64;
+    var c = document.createElement('canvas');
+    c.width = c.height = size;
+    var ctx = c.getContext('2d');
+    var grd = ctx.createRadialGradient(size/2,size/2,0,size/2,size/2,size/2);
+    grd.addColorStop(0,'rgba(255,255,255,1)');
+    grd.addColorStop(0.4,'rgba(255,255,255,0.8)');
+    grd.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.fillStyle = grd;
+    ctx.fillRect(0,0,size,size);
+    return new THREE.CanvasTexture(c);
+  }
+
+  function seededRandom(seed){
+    return function(){
+      seed = (seed * 9301 + 49297) % 233280;
+      return seed / 233280;
+    };
+  }
+
+  function init(){
+    renderer = new THREE.WebGLRenderer({canvas:canvas, alpha:true, antialias:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x0A0E13, 0.028);
+
+    camera = new THREE.PerspectiveCamera(50, 1, 0.1, 200);
+    camera.position.set(0, 6, 26);
+    camera.lookAt(0,4,0);
+
+    clock = new THREE.Clock();
+
+    // build column grid: raw scattered points -> organized "bar chart"
+    var cols = 9, rows = 6;
+    var spacingX = 2.6, spacingZ = 2.2;
+    var rand = seededRandom(42);
+    var perColumn = 10;
+    var totalParticles = cols * rows * perColumn;
+
+    var startPos = new Float32Array(totalParticles * 3);
+    var endPos = new Float32Array(totalParticles * 3);
+    var colors = new Float32Array(totalParticles * 3);
+    var delays = new Float32Array(totalParticles);
+
+    var teal = new THREE.Color(0x2DD9C3);
+    var amber = new THREE.Color(0xF5A544);
+
+    var idx = 0;
+    for(var cx=0; cx<cols; cx++){
+      for(var cz=0; cz<rows; cz++){
+        var height = 1.2 + rand() * 6.5;
+        var colX = (cx - (cols-1)/2) * spacingX;
+        var colZ = (cz - (rows-1)/2) * spacingZ;
+        var colorMix = rand();
+        var col = teal.clone().lerp(amber, colorMix);
+        var colDelay = rand() * 0.9;
+
+        for(var p=0; p<perColumn; p++){
+          var i3 = idx * 3;
+          // scattered start
+          startPos[i3]   = (rand() - 0.5) * 46;
+          startPos[i3+1] = (rand() - 0.5) * 30 + 6;
+          startPos[i3+2] = (rand() - 0.5) * 46;
+
+          // organized end: stacked column
+          var t = p / (perColumn - 1);
+          endPos[i3]   = colX + (rand()-0.5) * 0.18;
+          endPos[i3+1] = t * height;
+          endPos[i3+2] = colZ + (rand()-0.5) * 0.18;
+
+          colors[i3] = col.r; colors[i3+1] = col.g; colors[i3+2] = col.b;
+          delays[idx] = colDelay + p * 0.015;
+          idx++;
+        }
+      }
+    }
+
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(startPos.slice(), 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+    var mat = new THREE.PointsMaterial({
+      size: 0.34,
+      map: makeDotTexture(),
+      transparent: true,
+      depthWrite: false,
+      vertexColors: true,
+      blending: THREE.AdditiveBlending,
+      opacity: 0.9
+    });
+
+    points = new THREE.Points(geo, mat);
+    points.userData = {startPos:startPos, endPos:endPos, delays:delays};
+    scene.add(points);
+
+    resize();
+    window.addEventListener('resize', resize);
+    window.addEventListener('mousemove', onMouseMove, {passive:true});
+
+    canvas.classList.add('ready');
+    requestAnimationFrame(loop);
+  }
+
+  function onMouseMove(e){
+    mouseX = (e.clientX / window.innerWidth - 0.5);
+    mouseY = (e.clientY / window.innerHeight - 0.5);
+  }
+
+  function resize(){
+    var w = hero.clientWidth, h = hero.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+
+  var ASSEMBLE_DURATION = 2.6;
+
+  function easeOutCubic(t){ return 1 - Math.pow(1 - t, 3); }
+
+  function loop(){
+    var elapsed = clock.getElapsedTime();
+    var posAttr = points.geometry.getAttribute('position');
+    var start = points.userData.startPos;
+    var end = points.userData.endPos;
+    var delays = points.userData.delays;
+
+    for(var i=0; i<delays.length; i++){
+      var t = Math.min(Math.max((elapsed - delays[i]) / ASSEMBLE_DURATION, 0), 1);
+      var e = easeOutCubic(t);
+      var i3 = i*3;
+      posAttr.array[i3]   = start[i3]   + (end[i3]   - start[i3])   * e;
+      posAttr.array[i3+1] = start[i3+1] + (end[i3+1] - start[i3+1]) * e;
+      posAttr.array[i3+2] = start[i3+2] + (end[i3+2] - start[i3+2]) * e;
+    }
+    posAttr.needsUpdate = true;
+
+    if(!reduceMotion){
+      points.rotation.y = elapsed * 0.05;
+      camera.position.x += (mouseX * 4 - camera.position.x) * 0.02;
+      camera.position.y += (6 - mouseY * 2 - camera.position.y) * 0.02;
+      camera.lookAt(0,4,0);
+    }
+
+    renderer.render(scene, camera);
+    requestAnimationFrame(loop);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
