@@ -315,12 +315,12 @@
   .proj-intro .summary-text{margin:0 !important;}
   .proj{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:44px;align-items:center;min-height:112vh;}
   .proj-shot{margin:0;}
-  .proj-shot a{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--border-soft);transition:border-color .25s ease;aspect-ratio:5/3;}
+  .proj-shot a{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--border-soft);transition:border-color .25s ease;aspect-ratio:8/5;}
   .proj-shot a:hover{border-color:var(--teal-dim);}
   .proj-shot img{width:100%;height:100%;object-fit:cover;transition:opacity .5s ease;}
   .world-on .proj-shot.in-3d a{border-color:transparent;}
   .world-on .proj-shot.in-3d img{opacity:0;}
-  .proj-shot figcaption{font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted);margin-top:52px;letter-spacing:0.02em;width:fit-content;background:var(--glass);border-radius:4px;padding:5px 10px;}
+  .proj-shot figcaption{font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted);margin-top:64px;letter-spacing:0.02em;width:fit-content;background:var(--glass);border-radius:4px;padding:5px 10px;}
   .proj-body{background:var(--glass);border:1px solid var(--border);border-top:2px solid var(--teal-dim);border-radius:10px;padding:30px 30px 32px;}
   .proj:nth-child(2n) .proj-body{border-top-color:var(--amber-dim);}
   .proj-title{font-family:var(--font-display);font-weight:600;font-size:1.5rem;line-height:1.2;color:var(--text);margin:0 0 12px;}
@@ -656,7 +656,7 @@
     <div class="proj-list reveal">
       <article class="proj" data-world="project0">
         <figure class="proj-shot" data-stage>
-          <a href="https://github.com/prr2109/copilot-adoption-analytics" target="_blank" rel="noopener"><img src="img/copilot-adoption-analytics.webp" width="1400" height="840" alt="Dashboard preview: active users in the last 28 days, adoption against licensed seats, weekly active users by tool, and adoption by department."></a>
+          <a href="https://github.com/prr2109/copilot-adoption-analytics" target="_blank" rel="noopener"><img src="img/copilot-adoption-analytics.webp" width="3840" height="2400" alt="Dashboard preview: adoption and 28-day retention gauges, active users, hours saved, weekly active users by tool, and adoption by department against a 60% target."></a>
           <figcaption>Preview rendered from the Gold layer · synthetic data</figcaption>
         </figure>
         <div class="proj-body">
@@ -673,7 +673,7 @@
       </article>
       <article class="proj" data-world="project1">
         <figure class="proj-shot" data-stage>
-          <a href="https://github.com/prr2109/cmdb-health-analytics" target="_blank" rel="noopener"><img src="img/cmdb-health-analytics.webp" width="1400" height="840" alt="Dashboard preview: average CMDB health score, CIs failing at least one rule, pass rate by rule, and incident resolution time by CI health band."></a>
+          <a href="https://github.com/prr2109/cmdb-health-analytics" target="_blank" rel="noopener"><img src="img/cmdb-health-analytics.webp" width="3840" height="2400" alt="Dashboard preview: average CMDB health score with scores by support group, discovery coverage by days since last scan, remediation queue, estate health index, and pass rate by rule."></a>
           <figcaption>Preview from the T-SQL rule engine · synthetic ServiceNow-style data</figcaption>
         </figure>
         <div class="proj-body">
@@ -690,7 +690,7 @@
       </article>
       <article class="proj" data-world="project2">
         <figure class="proj-shot" data-stage>
-          <a href="https://github.com/prr2109/access-governance-analytics" target="_blank" rel="noopener"><img src="img/access-governance-analytics.webp" width="1400" height="840" alt="Dashboard preview: certification campaign burn-up, rubber-stamp reviewers highlighted on a scatter plot, and segregation-of-duties violations by rule."></a>
+          <a href="https://github.com/prr2109/access-governance-analytics" target="_blank" rel="noopener"><img src="img/access-governance-analytics.webp" width="3840" height="2400" alt="Dashboard preview: certification completion and risk figures, evidence funnel, daily decisions with a rubber-stamp spike, decision quality, department breakdown, and top segregation-of-duties conflicts."></a>
           <figcaption>Preview from the governance SQL views · synthetic data</figcaption>
         </figure>
         <div class="proj-body">

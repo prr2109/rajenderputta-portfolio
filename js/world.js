@@ -22,29 +22,11 @@
     columns: { p: [-16.8, 8.6, -2.5], s: [13, 9] },
     bubbles: { p: [0, 12.8, -4], s: [12, 9] },
     schema: { p: [17, 8.2, -1.5], s: [13, 9.4] },
-    project0: { p: [-17, -5.6, -1], s: [14, 8.4] },
-    project1: { p: [-0.6, -12.6, -3], s: [14, 8.4] },
-    project2: { p: [16.4, -5.4, 0.4], s: [14, 8.4] },
+    project0: { p: [-17, -5.6, -1], s: [14, 8.9] },
+    project1: { p: [-0.6, -12.6, -3], s: [14, 8.9] },
+    project2: { p: [16.4, -5.4, 0.4], s: [14, 8.9] },
     rings: { p: [31.5, 3, -4], s: [9.5, 9.5] }
   };
-
-  // Project dashboards, in image pixels (1400 x 840): [x0, y0, x1, y1]. Bars also carry a side colour.
-  var BLUE = 0x2563EB, GREEN = 0x0EA5A4, GOLD = 0xF59E0B, RED = 0xDC2626, GREY = 0x94A3B8;
-  function bars(x, y, step, h, ends, cols) {
-    return ends.map(function (e, i) { return [x, y + step * i, e, y + step * i + h, cols[Math.min(i, cols.length - 1)]]; });
-  }
-  var KPI = [[28, 84, 347, 202], [370, 84, 689, 202], [711, 84, 1030, 202], [1053, 84, 1372, 202]];
-  var DASH = [
-    { head: BLUE, tiles: KPI.concat([[28, 218, 854, 798], [875, 218, 1372, 504], [875, 520, 1372, 798]]),
-      bars: bars(973, 278, 30.5, 18, [1279, 1260, 1232, 1231, 1229, 1222, 1199, 1156], [BLUE, BLUE, BLUE, BLUE, BLUE, BLUE, BLUE, GREY])
-        .concat(bars(1036, 580, 59.5, 48, [1329, 1307, 1305], [GOLD, BLUE, GREEN])) },
-    { head: GREEN, tiles: KPI.concat([[12, 218, 686, 504], [28, 520, 686, 798], [690, 218, 1372, 798]]),
-      bars: bars(182, 278, 36.5, 29, [607, 583, 571, 561, 553], [GREEN, GREEN, GOLD])
-        .concat(bars(190, 580, 59.5, 48, [440, 505, 564], [GREEN, GOLD, RED]))
-        .concat(bars(868, 291, 41, 33, [1140, 1252, 1253, 1255, 1257, 1257, 1257, 1259, 1260, 1260, 1273], [RED, GREEN])) },
-    { head: 0x8B2FE0, tiles: KPI.concat([[28, 218, 686, 798], [707, 218, 1372, 504], [694, 520, 1372, 798]]),
-      bars: bars(973, 580, 29, 23, [1296, 1243, 1082, 1077, 1064, 1049], [GOLD]) }
-  ];
 
   var CITY = { hyderabad: [17.4, 78.5], fairfield: [41.1, -73.3], houston: [29.8, -95.4] };
   var RAD = Math.PI / 180;
@@ -400,47 +382,40 @@
     })();
 
     /* ---------- project dashboards: every card and bar is its own block ---------- */
-    var loader = new THREE.TextureLoader();
+    // One smooth screen per project: the dashboard image, flat on its slab, at full resolution.
     function project(i, src) {
-      var P = panel("project" + i), spec = DASH[i], L = LAYOUT["project" + i], px = (L.s[0] - 0.4) / 1400, parts = [];
-      function loaded(tex) {
-        tex.encoding = THREE.sRGBEncoding; tex.anisotropy = maxAniso;
-        // Three layers of the same picture, so nothing shows twice once its pieces lift off:
-        // the ground without its cards, the cards without their bars, and the bars themselves.
-        function layer(rects, fill) {
-          var c = document.createElement("canvas"); c.width = 1400; c.height = 840;
-          var g = c.getContext("2d"); g.drawImage(tex.image, 0, 0, 1400, 840); g.fillStyle = fill;
-          rects.forEach(function (r) { g.fillRect(r[0] - 1, r[1] - 1, r[2] - r[0] + 2, r[3] - r[1] + 2); });
-          var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = maxAniso; return t;
+      var P = panel("project" + i), w = LAYOUT["project" + i].s[0] - 0.4, screen, m;
+      function loaded(img) {
+        var iw = img.naturalWidth, ih = img.naturalHeight, max = small ? 2048 : renderer.capabilities.maxTextureSize, k = Math.min(1, max / iw), pic = img;
+        if (k < 1) { // phones keep less in memory than a 4K picture needs
+          pic = document.createElement("canvas"); pic.width = Math.round(iw * k); pic.height = Math.round(ih * k);
+          var g = pic.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, pic.width, pic.height);
         }
-        function face(map) { return new THREE.MeshBasicMaterial({ map: map, toneMapped: false }); }
-        var ground = face(layer(spec.tiles, "#E6EBEE")), cards = face(layer(spec.bars, "#FFFFFF")), full = face(tex);
-        P.fronts = [ground, cards, full]; P.sides = [];
-        function block(r, z, d, col, front) {
-          var w = r[2] - r[0], h = r[3] - r[1], g = new THREE.BoxGeometry(w * px, h * px, d), uv = g.attributes.uv;
-          for (var k = 16; k < 20; k++) uv.setXY(k, mix(r[0], r[2], uv.getX(k)) / 1400, 1 - mix(r[3], r[1], uv.getY(k)) / 840);
-          g.translate(0, 0, -d / 2);
-          var side = new THREE.MeshStandardMaterial({ color: new THREE.Color(col).convertSRGBToLinear(), roughness: 0.42, metalness: 0.05 });
-          P.sides.push([side, side.color.clone()]);
-          var m = solid(new THREE.Mesh(g, [side, side, side, side, front, side]));
-          m.position.set((r[0] + w / 2 - 700) * px, (420 - r[1] - h / 2) * px, z);
-          P.body.add(m); return m;
-        }
-        block([0, 0, 1400, 840], 0.06, 0.05, 0xF3F5F6, ground);
-        parts.push([block([0, 0, 1400, 67], 0.4, 0.2, spec.head, full), 0.16, 0.26]);
-        spec.tiles.forEach(function (r, k) { parts.push([block(r, 0.2, 0.14, 0xFFFFFF, cards), 0.2, k < 4 ? 0.62 + k * 0.07 : 0.4]); });
-        spec.bars.forEach(function (r, k) { parts.push([block(r, 0.3, 0.6, r[4], full), 0.22, 0.95 + (k % 5) * 0.05]); });
-        applyTheme();
+        var tex = new THREE.Texture(pic);
+        tex.format = THREE.RGBFormat; tex.encoding = THREE.sRGBEncoding; tex.anisotropy = maxAniso; tex.needsUpdate = true;
+        screen = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, transparent: true });
+        // A 4K picture shrunk to a few hundred pixels turns soft. Four samples from a sharper level keep small text crisp.
+        screen.onBeforeCompile = function (sh) {
+          sh.fragmentShader = sh.fragmentShader.replace("#include <map_fragment>",
+            "vec2 dx = dFdx(vUv), dy = dFdy(vUv);\n" +
+            "vec4 tap = texture2D(map, vUv + 0.125 * dx + 0.375 * dy, -1.2) + texture2D(map, vUv - 0.125 * dx - 0.375 * dy, -1.2)\n" +
+            " + texture2D(map, vUv + 0.375 * dx - 0.125 * dy, -1.2) + texture2D(map, vUv - 0.375 * dx + 0.125 * dy, -1.2);\n" +
+            "diffuseColor *= mapTexelToLinear(tap * 0.25);");
+        };
+        screen.extensions = { derivatives: true };
+        m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * ih / iw), screen);
+        m.position.z = 0.03; P.body.add(m);
         if (opts.onProject) opts.onProject(i);
         dirty = true;
       }
-      loader.load(src, loaded, undefined, function () { if (opts.onProjectError) opts.onProjectError(i); });
-      P.update = function (t) {
-        var k = smooth(P.focus);
-        var lum = mix(mix(0.07, 0.8, k), mix(0.72, 1, k), themeMix); // recede until looked at
-        (P.fronts || []).forEach(function (m) { m.color.setScalar(lum); });
-        (P.sides || []).forEach(function (q) { q[0].color.copy(q[1]).multiplyScalar(lum); });
-        parts.forEach(function (q, j) { q[0].position.z = mix(q[1], q[2], k) + Math.sin(t * 0.9 + j * 0.8) * 0.03 * k; });
+      var img = new Image();
+      img.onload = function () { (img.decode ? img.decode() : Promise.resolve()).catch(function () {}).then(function () { loaded(img); }); };
+      img.onerror = function () { if (opts.onProjectError) opts.onProjectError(i); };
+      img.src = src;
+      P.update = function () {
+        if (!screen) return;
+        m.renderOrder = P.focus > 0.4 ? 5 : 0; // in focus it draws after the dust, so no specks cross the picture
+        screen.color.setScalar(mix(mix(0.3, 1, smooth(P.focus)), mix(0.7, 1, smooth(P.focus)), themeMix)); // recede until looked at
       };
     }
     (opts.images || []).slice(0, 3).forEach(function (s, i) { project(i, s); });
