@@ -252,6 +252,14 @@
   .testi-name{font-size:14px;font-weight:600;color:var(--text);margin:0;}
   .testi-role{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);margin:2px 0 0;}
   @media (max-width:760px){ .testi-grid{grid-template-columns:1fr;} }
+  .testi-card.featured{grid-column:1/-1;}
+  .testi-card div.testi-text p{margin:0 0 12px;}
+  .testi-card div.testi-text p:last-child{margin-bottom:0;}
+  .testi-more summary{cursor:pointer;list-style:none;font-family:var(--font-mono);font-size:11.5px;color:var(--teal);margin:2px 0 12px;}
+  .testi-more summary::-webkit-details-marker{display:none;}
+  .testi-more summary::before{content:'+ ';}
+  .testi-more[open] summary::before{content:'\2212 ';}
+  .testi-more summary:hover{color:#3ee8d1;}
 
   /* ---------- EDU + CERTS ---------- */
   .two-col{display:grid;grid-template-columns:1fr 1fr;gap:64px;}
@@ -395,15 +403,36 @@
       <span class="dot"></span>
       <h2 class="panel-label">Experience</h2>
       <span class="panel-rule"></span>
-      <span class="panel-meta">// 4 ENGAGEMENTS SINCE 2013</span>
+      <span class="panel-meta">// 5 ENGAGEMENTS SINCE 2013</span>
     </div>
 
     <div class="timeline">
 
       <div class="role reveal">
         <div class="role-head">
+          <h3 class="role-title">TLM Data Analyst</h3>
+          <span class="role-dates">Sep 2026 — Present</span>
+        </div>
+        <p class="role-company"><b>Global Data Mart, Inc</b> · Client: Humana</p>
+        <p class="role-loc">📍 Remote</p>
+        <ul>
+          <li>Support <b>Technology Lifecycle Management (TLM)</b> initiatives by collecting, consolidating, and analyzing data from <b>ServiceNow</b>, <b>SQL</b> databases, spreadsheets, <b>MEMCM</b>, Power BI, and other enterprise systems.</li>
+          <li>Develop reports and <b>Power BI</b> dashboards that give senior management and TLM stakeholders visibility into remediation progress, outstanding issues, and areas requiring attention.</li>
+          <li>Maintain application-level data to track <b>remediation against established plans</b>, investigate discrepancies, and keep reporting accurate and reliable.</li>
+          <li>Collaborate with application owners and their teams to confirm remediation status, gather supporting information, and validate completed efforts using system data and documented evidence.</li>
+          <li>Provide technical data expertise to <b>TLM Governance Managers</b>, infrastructure teams, and application teams, communicating progress, findings, and unresolved issues within required deadlines to keep lifecycle priorities moving.</li>
+        </ul>
+        <div class="env-tags">
+          <span class="env-tag">Power BI</span><span class="env-tag">ServiceNow</span>
+          <span class="env-tag">SQL</span><span class="env-tag">MEMCM</span>
+          <span class="env-tag">Excel</span>
+        </div>
+      </div>
+
+      <div class="role reveal">
+        <div class="role-head">
           <h3 class="role-title">Infrastructure Project Lead — Power BI &amp; Analytics</h3>
-          <span class="role-dates">Feb 2024 — Present</span>
+          <span class="role-dates">Feb 2024 — Sep 2026</span>
         </div>
         <p class="role-company"><b>Infosys Limited</b> · Client: PwC</p>
         <p class="role-loc">📍 Remote</p>
@@ -564,9 +593,52 @@
       <span class="dot"></span>
       <h2 class="panel-label">Testimonials</h2>
       <span class="panel-rule"></span>
-      <span class="panel-meta">// 4 LINKEDIN RECOMMENDATIONS</span>
+      <span class="panel-meta">// 7 LINKEDIN RECOMMENDATIONS</span>
     </div>
     <div class="testi-grid reveal">
+      <div class="testi-card featured">
+        <span class="testi-quote-mark">&ldquo;</span>
+        <div class="testi-text">
+          <p>I had the pleasure of working closely with Rajender Reddy Putta on several strategic Data Analytics and Business Intelligence initiatives at PwC, and I can confidently say that Raj is one of the most talented analytics professionals I have worked with.</p>
+          <p>Raj consistently demonstrated a unique ability to transform complex operational and technology data into meaningful business insights that enabled leadership teams to make informed decisions. He led the design and development of numerous Power BI dashboards for Cloud and AI workstreams building executive reporting solutions, operational KPI scorecards, platform analytics, AI metrics reporting, and adoption dashboards that became important tools for monitoring performance and driving accountability across the organization.</p>
+          <details class="testi-more">
+            <summary>Read full recommendation</summary>
+            <p>One of Raj&rsquo;s greatest strengths is his ability to bridge the gap between technical implementation and business outcomes. Whether building automated data pipelines, integrating data from enterprise platforms, creating visualization strategies, or developing executive-level reporting, he approaches every challenge with a strong focus on accuracy, usability, and business value.</p>
+            <p>Raj is highly collaborative, proactive, and dependable. He frequently worked across multiple teams to gather requirements, solve complex data challenges, and deliver solutions under tight timelines. His attention to detail, deep expertise in Power BI and analytics engineering, and commitment to continuous improvement consistently resulted in high-quality outcomes.</p>
+            <p>Beyond his technical capabilities, Raj is a trusted partner who genuinely cares about helping teams succeed. He takes ownership, drives initiatives to completion, and continually looks for opportunities to improve processes through data-driven insights.</p>
+            <p>I would highly recommend Raj to any organization looking for a strong Data Analytics leader who combines technical excellence, business acumen, and a collaborative mindset. He would be an outstanding addition to any team.</p>
+          </details>
+        </div>
+        <div class="testi-attribution">
+          <span class="testi-avatar">MG</span>
+          <div>
+            <p class="testi-name">Mario Gunawardena</p>
+            <p class="testi-role">Director &ndash; AI Engineering, PwC</p>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <span class="testi-quote-mark">&ldquo;</span>
+        <p class="testi-text">I have worked with Raj at PwC and he is a highly skilled Data Executive. He not only has the technical skills, but the professional business acumen that every team desires. If you are looking for someone to get things done, Raj comes highly recommended.</p>
+        <div class="testi-attribution">
+          <span class="testi-avatar">JL</span>
+          <div>
+            <p class="testi-name">Justin Luyt</p>
+            <p class="testi-role">Technical Program Leader, PwC</p>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <span class="testi-quote-mark">&ldquo;</span>
+        <p class="testi-text">I had the pleasure of working with Rajender at PwC, where he consistently demonstrated exceptional Power BI and reporting expertise. He delivered complex dashboards and reports on time, with a strong focus on quality and accuracy. Rajender is highly resourceful, able to work independently with minimal guidance, and excels at gathering and analyzing data from multiple sources to create meaningful business insights. His professionalism, technical skills, and commitment to excellence made him a valuable member of the team. I highly recommend Rajender to any organization looking for a talented Power BI and business intelligence professional.</p>
+        <div class="testi-attribution">
+          <span class="testi-avatar">MM</span>
+          <div>
+            <p class="testi-name">Maria Pilar Mera</p>
+            <p class="testi-role">Information Technology Project Manager, PwC</p>
+          </div>
+        </div>
+      </div>
       <div class="testi-card">
         <span class="testi-quote-mark">&ldquo;</span>
         <p class="testi-text">Raj proved himself to be a diligent and adaptable team player as part of the Remote Diagnostic team. He was responsible for the programming of the dashboards based on engineering&rsquo;s input and proved an invaluable part of the team&rsquo;s success. Raj definitively displayed a positive attitude even when the scope was ambiguous and evolving.</p>
